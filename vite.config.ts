@@ -8,25 +8,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // 按依赖与大型叙事分册拆包，优化微信 H5 并发下载与版本更新缓存命中
+        // 精简依赖拆包，结案页/画廊/海报通过 React.lazy 按需加载，保证微信 H5 首屏极速打开
         manualChunks(id) {
           if (id.includes('node_modules')) {
             return 'vendor';
-          }
-          if (id.includes('/src/data/v2/worldRegimeEvents')) {
-            return 'events-world';
-          }
-          if (
-            id.includes('/src/data/v2/personalRouteEvents') ||
-            id.includes('/src/data/v2/epilogues')
-          ) {
-            return 'events-personal';
-          }
-          if (
-            id.includes('/src/data/v2/prologueLocationEvents') ||
-            id.includes('/src/data/v2/coreSurvivalEvents')
-          ) {
-            return 'events-core';
           }
           return undefined;
         },

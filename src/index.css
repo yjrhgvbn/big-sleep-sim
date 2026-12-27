@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Full-coverage bold Songti subset (480.2 KiB, 2,376 display/heading/ending/persona/title glyphs, weight 700) */
+/* Full-coverage bold Songti subset (480.2 KiB, 2,376 display/heading/ending glyphs, weight 700) */
 @font-face {
   font-family: "RisoSongti";
   src: url("/fonts/songti-bold-subset.woff2") format("woff2");
@@ -10,25 +10,19 @@
 }
 
 @theme {
-  /* Scheme F: Neo-Risograph Full-Daylight Hibernation Bureau Surfaces */
+  /* Neo-Risograph Daylight Comic & Archival Paper Palette */
   --color-paper: #EAF0E8;
-  --color-paper-sim: #E1E9DF;
-  --color-paper-inset: #DDE6DC;
+  --color-paper-sim: #E3EBE1;
+  --color-paper-inset: #DCE5DA;
   --color-paper-elevated: #FAFBF8;
-  --color-paper-panel: #EEF1E8;
-  --color-lcd-day: #D6E1D0;
-  --color-lcd-alert: #F3DDD7;
-
-  /* Legacy dark alias tokens kept strictly for minor accents/seals (no full-screen dark surfaces) */
-  --color-cyanotype: #22384A;
-  --color-cyanotype-card: #274052;
-  --color-cyanotype-stage: #1C2C3B;
+  --color-paper-alert: #F3E5E1;
 
   /* 4 Risograph Spot Inks */
-  --color-ink: #1C2C3B;
+  --color-ink: #142334;
   --color-cinnabar: #C93A32;
   --color-riso-teal: #168067;
   --color-ochre: #C98618;
+  --color-purple: #6E47B8;
 
   /* Typography */
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -40,11 +34,7 @@
 :root {
   color-scheme: light;
   accent-color: #168067;
-  --scrollbar-thumb-light: rgba(20, 35, 52, 0.34);
-  --scrollbar-track-light: rgba(20, 35, 52, 0.06);
-  --scrollbar-thumb-dark: rgba(234, 240, 232, 0.3);
-  --scrollbar-track-dark: rgba(16, 29, 38, 0.45);
-  scrollbar-color: var(--scrollbar-thumb-light) var(--scrollbar-track-light);
+  scrollbar-color: rgba(20, 35, 52, 0.28) rgba(20, 35, 52, 0.05);
   scrollbar-width: thin;
 }
 
@@ -62,7 +52,6 @@ body {
   overflow-x: clip;
 }
 
-/* 移动端原生触感基线：消除 300ms 点击延迟与长按选中按钮文字，并在粗指针设备上用 >=16px 字号根除 iOS 输入框自动放大 */
 button,
 [role="button"] {
   touch-action: manipulation;
@@ -84,205 +73,51 @@ button,
   color: #142334;
 }
 
-.riso-night ::selection {
-  background-color: rgba(22, 128, 103, 0.22);
-  color: #1C2C3B;
+/* ============================================================================
+ * Safe-Area Helpers (WeChat H5 / iOS Notch & Home Indicator)
+ * ========================================================================== */
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ============================================================================
- * Neo-Risograph Surfaces, Paper Grain & Printmaking Primitives
+ * Neo-Risograph Archival Paper Surfaces & Printmaking Borders
  * ========================================================================== */
 
 .riso-paper {
   background-color: #EAF0E8;
   color: #142334;
-  color-scheme: light;
   background-image:
-    radial-gradient(rgba(20, 35, 52, 0.045) 1px, transparent 0),
-    radial-gradient(rgba(22, 128, 103, 0.03) 1px, transparent 0);
+    radial-gradient(rgba(20, 35, 52, 0.042) 1px, transparent 0),
+    radial-gradient(rgba(22, 128, 103, 0.028) 1px, transparent 0);
   background-size: 16px 16px, 24px 24px;
   background-position: 0 0, 8px 8px;
 }
 
-.riso-paper-inset {
-  background-color: #DDE6DC;
+.riso-comic-paper {
+  background-color: #E3EBE1;
+  color: #142334;
+  overscroll-behavior-y: contain;
+  background-image:
+    linear-gradient(rgba(20, 35, 52, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 35, 52, 0.028) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: background-color 280ms ease;
+}
+
+.riso-comic-paper-alert {
+  background-color: #F2E4DF;
 }
 
 .riso-paper-elevated {
   background-color: #FAFBF8;
 }
 
-/* Scheme F 局内与结案页：全天候护眼浅青灰档案纸（零黑底，微格线纸纹） */
-.riso-sim-paper {
-  background-color: #E1E9DF;
-  color: #1C2C3B;
-  color-scheme: light;
-  overscroll-behavior-y: contain;
-  scrollbar-color: var(--scrollbar-thumb-light) var(--scrollbar-track-light);
-  scrollbar-width: thin;
-  background-image:
-    linear-gradient(rgba(28, 44, 59, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(28, 44, 59, 0.032) 1px, transparent 1px);
-  background-size: 20px 20px;
-  transition: background-color 320ms ease;
-}
-
-/* 失眠/紧急预警柔焦陶土纸（绝不熄灯拉黑屏） */
-.riso-sim-paper-alert {
-  background-color: #EFE4DF;
-}
-
-/* 方案 F 右侧 33% 国家休眠局纸质记录台横格纹 */
-.riso-panel-lined {
-  background-color: #EEF1E8;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 11px,
-    rgba(28, 44, 59, 0.042) 11px,
-    rgba(28, 44, 59, 0.042) 12px
-  );
-}
-
-/* 复古反射式浅豆绿液晶屏（护眼高对比） */
-.riso-lcd-grid {
-  background-color: #D6E1D0;
-  background-image:
-    linear-gradient(rgba(22, 128, 103, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 128, 103, 0.09) 1px, transparent 1px);
-  background-size: 8px 8px;
-}
-
-.riso-lcd-grid-alert {
-  background-color: #F3DDD7;
-  background-image:
-    linear-gradient(rgba(201, 58, 50, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 58, 50, 0.09) 1px, transparent 1px);
-  background-size: 8px 8px;
-}
-
-.riso-night {
-  background-color: #E1E9DF;
-  color: #1C2C3B;
-  color-scheme: light;
-  overscroll-behavior-y: contain;
-  scrollbar-color: var(--scrollbar-thumb-light) var(--scrollbar-track-light);
-  scrollbar-width: thin;
-  background-image:
-    linear-gradient(rgba(28, 44, 59, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(28, 44, 59, 0.032) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* ============================================================================
- * 细窄孔版滚动条 + 纯 CSS 边缘滚动投影提示（遵循 Modern Web Guidance 标准）
- * ========================================================================== */
-
-/* 隐藏系统滚动条（保持滚轮/触屏自然滚动 + 由 riso-scroll-shadows 提供边缘可滚提示） */
-.riso-scroller {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.riso-scroller::-webkit-scrollbar {
-  display: none;
-}
-
-.riso-scroller-night {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.riso-scroller-night::-webkit-scrollbar {
-  display: none;
-}
-
-/* 弹窗/抽屉专属边缘滚动投影（仅用于固定/flex-1 高度的长列表容器） */
-.riso-scroll-shadows {
-  container-type: scroll-state;
-}
-
-.riso-scroll-shadows::before,
-.riso-scroll-shadows::after {
-  content: "";
-  display: block;
-  position: sticky;
-  flex-shrink: 0;
-  block-size: 0.75rem;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease-out;
-}
-
-.riso-scroller.riso-scroll-shadows::before {
-  inset-block-start: 0;
-  margin-block-end: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 0, rgba(20, 35, 52, 0.24), transparent);
-}
-
-.riso-scroller.riso-scroll-shadows::after {
-  inset-block-end: 0;
-  margin-block-start: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 100%, rgba(20, 35, 52, 0.24), transparent);
-}
-
-.riso-scroller-night.riso-scroll-shadows::before {
-  inset-block-start: 0;
-  margin-block-end: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.42), transparent);
-}
-
-.riso-scroller-night.riso-scroll-shadows::after {
-  inset-block-end: 0;
-  margin-block-start: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.48), transparent);
-}
-
-@container scroll-state(scrollable: block-start) {
-  .riso-scroll-shadows::before {
-    opacity: 1;
-  }
-}
-
-@container scroll-state(scrollable: block-end) {
-  .riso-scroll-shadows::after {
-    opacity: 1;
-  }
-}
-
-@supports not (container-type: scroll-state) {
-  @keyframes risoScrollShadowReveal {
-    to {
-      opacity: 1;
-    }
-  }
-
-  .riso-scroll-shadows::before,
-  .riso-scroll-shadows::after {
-    animation: risoScrollShadowReveal linear both;
-    animation-timeline: scroll();
-  }
-
-  .riso-scroll-shadows::before {
-    animation-range: 0 1.5rem;
-  }
-
-  .riso-scroll-shadows::after {
-    animation-direction: reverse;
-    animation-range: calc(100% - 1.5rem) 100%;
-  }
-}
-
-@supports not (scrollbar-color: auto) {
-  .riso-scroller::-webkit-scrollbar,
-  .riso-scroller-night::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Regular serif body uses uniform system Songti (weight 400); bold headings lock to weight 700
-   so subset RisoSongti (STSongti-SC-Bold) and fallback Songti SC Bold match seamlessly with zero weight jumps */
 .riso-serif {
   font-family: var(--font-serif-cn-body);
 }
@@ -299,77 +134,81 @@ button,
   font-feature-settings: "tnum" 1;
 }
 
-/* Numeric telemetry alignment */
 .tnum {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
 
-/* Crisp 1.5px deep-indigo ink registration border */
 .riso-ink-border {
   border: 1.5px solid #142334;
 }
 
-.riso-shadow {
+.riso-comic-frame {
+  border: 2px solid #142334;
   box-shadow: 3px 3px 0 rgba(20, 35, 52, 0.16);
 }
 
-.riso-dashed-rule {
-  border-top: 1.5px dashed rgba(20, 35, 52, 0.22);
+.riso-shadow {
+  box-shadow: 3px 3px 0 rgba(20, 35, 52, 0.15);
 }
 
-/* Double-bordered bureaucratic rubber stamps */
+.riso-shadow-sm {
+  box-shadow: 2px 2px 0 rgba(20, 35, 52, 0.13);
+}
+
+.riso-dashed-rule {
+  border-top: 1.5px dashed rgba(20, 35, 52, 0.2);
+}
+
+/* Tilted Double-Bordered Rubber Stamps */
 .riso-stamp {
-  border: 2.5px double #CC342D;
-  color: #CC342D;
-  background: rgba(204, 52, 45, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(204, 52, 45, 0.45);
-  transform: rotate(-7deg);
+  border: 2.5px double #C93A32;
+  color: #C93A32;
+  background: rgba(250, 251, 248, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(201, 58, 50, 0.38);
+  transform: rotate(-6deg);
 }
 
 .riso-stamp-teal {
   border: 2.5px double #168067;
   color: #168067;
-  background: rgba(22, 128, 103, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(22, 128, 103, 0.45);
-  transform: rotate(-6deg);
-}
-
-.riso-stamp-ochre {
-  border: 2.5px double #CE8D1C;
-  color: #9A660D;
-  background: rgba(206, 141, 28, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(206, 141, 28, 0.45);
+  background: rgba(250, 251, 248, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(22, 128, 103, 0.38);
   transform: rotate(-5deg);
 }
 
-/* Serrated thermal clinic receipt bottom edge */
-.riso-serrated {
-  position: relative;
+.riso-stamp-ochre {
+  border: 2.5px double #C98618;
+  color: #8A5406;
+  background: rgba(250, 251, 248, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(201, 134, 24, 0.42);
+  transform: rotate(-5deg);
 }
 
-.riso-serrated::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8px;
-  height: 8px;
-  background-image:
-    linear-gradient(135deg, #EAF0E8 50%, transparent 50%),
-    linear-gradient(225deg, #EAF0E8 50%, transparent 50%);
-  background-position: 0 0;
-  background-size: 14px 14px;
-  background-repeat: repeat-x;
-  pointer-events: none;
+.riso-stamp-purple {
+  border: 2.5px double #6E47B8;
+  color: #6E47B8;
+  background: rgba(250, 251, 248, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(110, 71, 184, 0.38);
+  transform: rotate(-5deg);
 }
 
-/* White-ground Risograph print multiplication onto paper surfaces */
-.multiply-art {
-  mix-blend-mode: multiply;
+/* Halftone placeholder pattern for locked gallery cards */
+.riso-halftone-locked {
+  background-color: #DCE5DA;
+  background-image: radial-gradient(rgba(20, 35, 52, 0.13) 1.2px, transparent 0);
+  background-size: 9px 9px;
 }
 
-/* WeChat H5 touch callout guard for draggable cards & interactive controls */
+.riso-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.riso-scroller::-webkit-scrollbar {
+  display: none;
+}
+
 .no-callout {
   -webkit-touch-callout: none;
   user-select: none;
@@ -377,24 +216,24 @@ button,
 }
 
 /* ============================================================================
- * Native Accessible Range Slider (Neo-Risograph Light Paper Surface)
+ * Native Accessible Range Slider (Modern Web Guidance: separate WebKit / Moz)
  * ========================================================================== */
 
 input[type="range"].sleep-slider {
-  --slider-track-size: 6px;
-  --slider-thumb-size: 24px;
+  --slider-track-size: 7px;
+  --slider-thumb-size: 26px;
   --slider-track-radius: 999px;
   --slider-thumb-radius: 999px;
-  --slider-track-color: rgba(20, 35, 52, 0.18);
+  --slider-track-color: rgba(20, 35, 52, 0.16);
   --slider-fill-color: #168067;
-  --slider-thumb-color: #F4F7F2;
+  --slider-thumb-color: #FAFBF8;
   --slider-thumb-ink: #142334;
-  --slider-direction: to right;
   --attr-min: 5;
-  --attr-max: 500;
-  --control-value: 50;
+  --attr-max: 300;
+  --control-value: 35;
   --slider-progress: calc(
-    progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+    (var(--control-value) - var(--attr-min)) /
+    (var(--attr-max) - var(--attr-min)) * 100%
   );
 
   appearance: none;
@@ -404,19 +243,9 @@ input[type="range"].sleep-slider {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
-}
-
-@supports not (opacity: progress(1, 0, 100)) {
-  input[type="range"].sleep-slider {
-    --slider-progress: calc(
-      (var(--control-value) - var(--attr-min)) /
-      (var(--attr-max) - var(--attr-min)) * 100%
-    );
-  }
 }
 
 input[type="range"].sleep-slider::-webkit-slider-runnable-track {
@@ -424,7 +253,7 @@ input[type="range"].sleep-slider::-webkit-slider-runnable-track {
   border: 1px solid rgba(20, 35, 52, 0.28);
   border-radius: var(--slider-track-radius);
   background: linear-gradient(
-    var(--slider-direction),
+    to right,
     var(--slider-fill-color) var(--slider-progress),
     var(--slider-track-color) var(--slider-progress)
   );
@@ -439,7 +268,7 @@ input[type="range"].sleep-slider::-webkit-slider-thumb {
   border: 2px solid var(--slider-thumb-ink);
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);
-  box-shadow: 0 2px 0 rgba(20, 35, 52, 0.25), inset 0 0 0 3px #CE8D1C;
+  box-shadow: 0 2px 0 rgba(20, 35, 52, 0.26), inset 0 0 0 3.5px #C98618;
 }
 
 input[type="range"].sleep-slider::-moz-range-track {
@@ -461,7 +290,7 @@ input[type="range"].sleep-slider::-moz-range-thumb {
   border: 2px solid var(--slider-thumb-ink);
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);
-  box-shadow: 0 2px 0 rgba(20, 35, 52, 0.25), inset 0 0 0 3px #CE8D1C;
+  box-shadow: 0 2px 0 rgba(20, 35, 52, 0.26), inset 0 0 0 3.5px #C98618;
 }
 
 input[type="range"].sleep-slider:focus-visible {
@@ -470,17 +299,8 @@ input[type="range"].sleep-slider:focus-visible {
   border-radius: 8px;
 }
 
-@media (hover: hover) {
-  input[type="range"].sleep-slider:hover::-webkit-slider-thumb {
-    box-shadow: 0 2px 0 rgba(20, 35, 52, 0.32), inset 0 0 0 3px #168067;
-  }
-  input[type="range"].sleep-slider:hover::-moz-range-thumb {
-    box-shadow: 0 2px 0 rgba(20, 35, 52, 0.32), inset 0 0 0 3px #168067;
-  }
-}
-
 /* ============================================================================
- * Native Top-Layer Modal Dialog (Neo-Risograph Archival Dossier)
+ * Native Top-Layer Modal Dialogs (Gallery & Poster)
  * ========================================================================== */
 
 dialog.sleep-dialog {
@@ -492,27 +312,14 @@ dialog.sleep-dialog {
   color: #142334;
   color-scheme: light;
   width: min(calc(100vw - 24px), 440px);
-  max-height: min(88dvh, 740px);
-  /* 使用 overflow: clip 彻底禁止浏览器将 <dialog> 自身变为可滚容器，防止顶栏滚走与底栏错位露空 */
+  max-height: min(90dvh, 780px);
   overflow: clip;
-  box-shadow: 0 24px 60px rgba(16, 29, 38, 0.52), 4px 4px 0 rgba(20, 35, 52, 0.22);
+  box-shadow: 0 24px 60px rgba(16, 29, 38, 0.45), 4px 4px 0 rgba(20, 35, 52, 0.2);
   opacity: 0;
-  transition:
-    opacity 0.18s ease-out,
-    display 0.18s ease-out,
-    overlay 0.18s ease-out;
+  transition: opacity 0.18s ease-out, display 0.18s ease-out, overlay 0.18s ease-out;
   transition-behavior: allow-discrete;
 }
 
-dialog.sleep-dialog.sleep-dialog-night {
-  background-color: #132430;
-  color: #EAF0E8;
-  color-scheme: dark;
-  border-color: rgba(234, 240, 232, 0.22);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-}
-
-/* G1 全屏纸面藏品馆：移动端铺满 100dvh 彻底告别门缝视窗，桌面端居中档案卡片 */
 dialog.sleep-dialog-gallery {
   margin: 0;
   width: 100vw;
@@ -527,13 +334,13 @@ dialog.sleep-dialog-gallery {
 @media (min-width: 640px) {
   dialog.sleep-dialog-gallery {
     margin: auto;
-    width: 460px;
+    width: 480px;
     max-width: calc(100vw - 32px);
-    height: min(92dvh, 820px);
-    max-height: min(92dvh, 820px);
+    height: min(92dvh, 840px);
+    max-height: min(92dvh, 840px);
     border: 1.5px solid #142334;
     border-radius: 18px;
-    box-shadow: 0 24px 64px rgba(16, 29, 38, 0.44), 4px 4px 0 rgba(20, 35, 52, 0.18);
+    box-shadow: 0 24px 64px rgba(16, 29, 38, 0.42), 4px 4px 0 rgba(20, 35, 52, 0.18);
   }
 }
 
@@ -548,15 +355,10 @@ dialog.sleep-dialog:modal {
 }
 
 dialog.sleep-dialog::backdrop {
-  background-color: rgba(16, 29, 38, 0.72);
+  background-color: rgba(16, 29, 38, 0.68);
   backdrop-filter: blur(3px);
-  overflow: hidden;
-  overscroll-behavior: contain;
   opacity: 0;
-  transition:
-    opacity 0.18s ease-out,
-    display 0.18s ease-out,
-    overlay 0.18s ease-out;
+  transition: opacity 0.18s ease-out, display 0.18s ease-out, overlay 0.18s ease-out;
   transition-behavior: allow-discrete;
 }
 
@@ -573,7 +375,83 @@ dialog.sleep-dialog[open]::backdrop {
   }
 }
 
+/* ============================================================================
+ * Tactile Press & Compositor-Only Comic Micro-Animations (Reduced-Motion Safe)
+ * ========================================================================== */
+
+.pressable {
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.975);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible {
+  outline: 2px solid #168067;
+  outline-offset: 2px;
+}
+
+@keyframes panelPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(-14deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+@keyframes alertShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .animate-panel-in {
+    animation: panelPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-stamp-slam {
+    animation: stampSlam 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-alert-shake {
+    animation: alertShake 340ms ease-out both;
+  }
+
   dialog.sleep-dialog {
     transform: translateY(10px) scale(0.985);
     transition:
@@ -593,651 +471,5 @@ dialog.sleep-dialog[open]::backdrop {
       opacity: 0;
       transform: translateY(10px) scale(0.985);
     }
-  }
-}
-
-/* Native <details> disclosure helper */
-details.sleep-details > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-details.sleep-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-details.sleep-details > summary .details-chevron {
-  transform: rotate(0deg);
-}
-
-details.sleep-details[open] > summary .details-chevron {
-  transform: rotate(90deg);
-}
-
-details.sleep-details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-
-details.sleep-details:not([open])::details-content {
-  block-size: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  details.sleep-details > summary .details-chevron {
-    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  details.sleep-details::details-content {
-    transition: block-size, content-visibility, display;
-    transition-duration: 0.24s;
-    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-    transition-behavior: allow-discrete;
-  }
-}
-
-/* ============================================================================
- * Tactile Feedback & Hover Guards (Prevents iOS Sticky Hover)
- * ========================================================================== */
-
-.pressable {
-  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.pressable:active {
-  transform: scale(0.975);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .riso-hover-lift {
-    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
-  }
-
-  .riso-hover-lift:hover {
-    transform: translateY(-1.5px);
-  }
-}
-
-/* ============================================================================
- * Daylight Linen Curtain Transition (Setup -> Sim, Zero Blackout Flash)
- * ========================================================================== */
-
-.riso-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background-color: #DCE6D9;
-  background-image:
-    linear-gradient(rgba(28, 44, 59, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(28, 44, 59, 0.04) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: #1C2C3B;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: translateY(-100%);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
-  will-change: transform, opacity;
-}
-
-.riso-curtain.active,
-.riso-curtain[data-active="true"] {
-  opacity: 1;
-  transform: translateY(0%);
-  pointer-events: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .riso-curtain {
-    transform: translateY(0%);
-    transition: opacity 0.15s ease;
-  }
-}
-
-/* ============================================================================
- * Compositor-Only Micro-Animations (Strictly Reduced-Motion Safe)
- * ========================================================================== */
-
-@keyframes stampSlam {
-  0% {
-    opacity: 0;
-    transform: scale(2.05) rotate(-18deg);
-  }
-  72% {
-    opacity: 1;
-    transform: scale(0.94) rotate(-6deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(-7deg);
-  }
-}
-
-@keyframes paperSlide {
-  0% {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes paperSlideDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-22px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes cardFlip {
-  0% {
-    transform: perspective(760px) rotateY(0deg) scale(1);
-  }
-  45% {
-    transform: perspective(760px) rotateY(90deg) scale(0.95);
-  }
-  55% {
-    transform: perspective(760px) rotateY(-90deg) scale(0.95);
-  }
-  100% {
-    transform: perspective(760px) rotateY(0deg) scale(1);
-  }
-}
-
-@keyframes hudTraumaShake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  18% {
-    transform: translateX(-3px);
-  }
-  38% {
-    transform: translateX(3px);
-  }
-  58% {
-    transform: translateX(-2px);
-  }
-  78% {
-    transform: translateX(1.5px);
-  }
-}
-
-@keyframes hudPositivePulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  35% {
-    transform: scale(1.035);
-    opacity: 0.96;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes regimeBadgePop {
-  0% {
-    transform: scale(0.94);
-  }
-  45% {
-    transform: scale(1.09);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes lampPulse {
-  0%, 100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 0.98;
-  }
-}
-
-@keyframes wakeDeltaFloat {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.94);
-  }
-  18% {
-    opacity: 1;
-    transform: translateY(0) scale(1.03);
-  }
-  78% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.96);
-  }
-}
-
-@keyframes risoBreathe {
-  0%, 100% {
-    transform: translateY(0) scaleY(1);
-  }
-  50% {
-    transform: translateY(-1.6px) scaleY(1.018);
-  }
-}
-
-@keyframes risoDroneGlide {
-  0% {
-    transform: translateX(-18px);
-    opacity: 0;
-  }
-  15%, 85% {
-    opacity: 0.95;
-  }
-  100% {
-    transform: translateX(118px);
-    opacity: 0;
-  }
-}
-
-@keyframes risoZzzDrift {
-  0% {
-    opacity: 0;
-    transform: translate(0, 4px) scale(0.85);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(11px, -16px) scale(1.08);
-  }
-}
-
-@keyframes risoAlarmJitter {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-5deg);
-  }
-  75% {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes risoFloatGentle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2.4px);
-  }
-}
-
-@keyframes risoSteam {
-  0% {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  35% {
-    opacity: 0.72;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes risoDrop {
-  0% {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  25% {
-    opacity: 0.95;
-  }
-  85% {
-    opacity: 0.95;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes risoEcgDash {
-  from {
-    stroke-dashoffset: 140;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* V4.1 抉择卡左右滑出挪开 + 底层结果蒙版渐退揭晓（纯 GPU transform/opacity） */
-@keyframes choicePeelLeft {
-  0% {
-    transform: translate3d(var(--peel-start-x, 0px), 0, 0) rotate(var(--peel-start-rot, 0deg));
-    opacity: 1;
-  }
-  75% {
-    opacity: 0.92;
-  }
-  100% {
-    transform: translate3d(-118%, -4px, 0) rotate(-7deg);
-    opacity: 0;
-  }
-}
-
-@keyframes choicePeelRight {
-  0% {
-    transform: translate3d(var(--peel-start-x, 0px), 0, 0) rotate(var(--peel-start-rot, 0deg));
-    opacity: 1;
-  }
-  75% {
-    opacity: 0.92;
-  }
-  100% {
-    transform: translate3d(118%, -4px, 0) rotate(7deg);
-    opacity: 0;
-  }
-}
-
-@keyframes resultVeilReveal {
-  0%, 28% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* ============================================================================
- * Layered Diorama Stage — Aspect-Locked 16:9 Canvas & Micro-Motion
- * ========================================================================== */
-
-.stage-viewport {
-  container-type: size;
-}
-
-.stage-canvas {
-  position: absolute;
-  left: 50%;
-  width: max(100cqw, calc(100cqh * 16 / 9));
-  height: max(100cqh, calc(100cqw * 9 / 16));
-  top: calc((100cqh - max(100cqh, calc(100cqw * 9 / 16))) * var(--stage-focal-y, 0.52));
-  transform: translateX(-50%);
-}
-
-@keyframes stagePropPop {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes stageGentleBreathe {
-  0%, 100% {
-    transform: translateY(0) scaleY(1);
-  }
-  50% {
-    transform: translateY(-1px) scaleY(1.012);
-  }
-}
-
-@keyframes stageWeatherFall {
-  0% {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  18%, 82% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(64px);
-  }
-}
-
-@keyframes stageWeatherDrift {
-  0% {
-    opacity: 0;
-    transform: translate(-18px, -12px);
-  }
-  20%, 80% {
-    opacity: 0.88;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(34px, 46px);
-  }
-}
-
-@keyframes stageFireflyPulse {
-  0%, 100% {
-    opacity: 0.35;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 0.95;
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes stageChoiceSpark {
-  0%, 100% {
-    opacity: 0.65;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-.wake-delta-badge {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .stage-prop-pop {
-    transform-origin: center bottom;
-    animation: stagePropPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .stage-gentle-breathe {
-    transform-origin: center bottom;
-    animation: stageGentleBreathe 3.8s ease-in-out infinite;
-  }
-
-  .stage-weather-fall {
-    animation: stageWeatherFall 6.4s linear infinite;
-  }
-
-  .stage-weather-drift {
-    animation: stageWeatherDrift 7.6s linear infinite;
-  }
-
-  .stage-weather-fast {
-    animation: stageWeatherFall 2.2s linear infinite;
-  }
-
-  .stage-drone-fast {
-    animation: risoDroneGlide 3s linear infinite;
-  }
-
-  .stage-firefly-pulse {
-    animation: stageFireflyPulse 3.2s ease-in-out infinite;
-  }
-
-  .stage-choice-spark {
-    transform-box: fill-box;
-    transform-origin: center center;
-    animation: stageChoiceSpark 1.8s ease-in-out infinite;
-  }
-
-  .animate-stamp-slam {
-    animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-paper-slide {
-    animation: paperSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-paper-slide-down {
-    animation: paperSlideDown 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-card-flip {
-    animation: cardFlip 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-choice-peel-left {
-    animation: choicePeelLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .animate-choice-peel-right {
-    animation: choicePeelRight 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .animate-result-veil-reveal {
-    animation: resultVeilReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .hud-trauma-shake {
-    animation: hudTraumaShake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  }
-
-  .hud-positive-pulse {
-    animation: hudPositivePulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-regime-pop {
-    animation: regimeBadgePop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .lamp-glow {
-    animation: lampPulse 3.6s ease-in-out infinite;
-  }
-
-  .wake-delta-badge {
-    animation: wakeDeltaFloat 2.1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-  }
-
-  .riso-breathe {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: risoBreathe 3.6s ease-in-out infinite;
-  }
-
-  .riso-drone {
-    animation: risoDroneGlide 8s linear infinite;
-  }
-
-  .riso-zzz-1 {
-    animation: risoZzzDrift 2.9s ease-out infinite;
-  }
-
-  .riso-zzz-2 {
-    animation: risoZzzDrift 2.9s ease-out 1.45s infinite;
-  }
-
-  .riso-alarm-jitter {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: risoAlarmJitter 0.42s ease-in-out infinite;
-  }
-
-  .riso-float-gentle {
-    animation: risoFloatGentle 3.2s ease-in-out infinite;
-  }
-
-  .riso-steam {
-    animation: risoSteam 2.6s ease-out infinite;
-  }
-
-  .riso-drop {
-    animation: risoDrop 2.4s ease-in infinite;
-  }
-
-  .riso-ecg-line {
-    stroke-dasharray: 52 88;
-    animation: risoEcgDash 2.8s linear infinite;
-  }
-}
-
-/* Safe area bottom padding for mobile Safari / WeChat */
-.pb-safe {
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
-}
-
-/* ============================================================================
- * 方案 1 · 高度响应式多屏分级（同一设备上首页与局内 100% 同源画幅）
- * - 紧凑短屏 / 微信内置浏览器 (height < 740px, 如 390×660)：2:1 满幅 + 紧致间距
- * - 全面屏手机 / 桌面端 (height >= 740px, 如 390×844 / 1280×800)：16:9 舒展满幅 + 充裕阅读区
- * ========================================================================== */
-
-.stage-frame-ratio {
-  aspect-ratio: 2 / 1;
-}
-
-.sim-main-rhythm {
-  gap: 0.375rem;
-  padding-top: 0.375rem;
-}
-
-.sim-card-scroll {
-  max-height: 18dvh;
-}
-
-.sim-review-scroll {
-  max-height: 17dvh;
-}
-
-@media (min-height: 740px) {
-  .stage-frame-ratio {
-    aspect-ratio: 16 / 9;
-  }
-
-  .sim-main-rhythm {
-    gap: 0.625rem;
-    padding-top: 0.625rem;
-  }
-
-  .sim-card-scroll {
-    max-height: 27dvh;
-  }
-
-  .sim-review-scroll {
-    max-height: 25dvh;
-  }
-}
-
-/* 桌面端轻量键盘快捷键微提示（仅精指针+宽屏可见，手机竖屏严格 0px 占位） */
-.desktop-kbd-hint {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-  .desktop-kbd-hint {
-    display: flex;
   }
 }
