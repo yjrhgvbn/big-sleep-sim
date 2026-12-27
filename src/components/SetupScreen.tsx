@@ -759,7 +759,7 @@ export function SetupScreen({
                     return (
                       <label
                         key={tid}
-                        className={`pressable flex min-h-[36px] cursor-pointer items-center justify-center gap-1 rounded-lg border-[1.5px] px-1.5 py-1 text-[11px] font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[#168067] ${
+                        className={`pressable flex min-h-[36px] cursor-pointer items-center justify-center gap-0.5 rounded-lg border-[1.5px] px-1 py-1 text-[10px] font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[#168067] min-[380px]:gap-1 min-[380px]:px-1.5 min-[380px]:text-[11px] ${
                           active
                             ? 'border-[#168067] bg-[#168067]/14 text-[#0F5C4A] shadow-[1.5px_1.5px_0_rgba(22,128,103,0.22)]'
                             : 'border-[#142334]/22 bg-[#EAF0E8]/75 text-[#142334]/82 hover:border-[#142334]/55'
@@ -1129,7 +1129,7 @@ export function SetupScreen({
                 return (
                   <label
                     key={talent.id}
-                    className={`pressable flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-xl border-[1.5px] px-1.5 py-1.5 text-[11px] font-bold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#168067] ${
+                    className={`pressable flex min-h-[42px] cursor-pointer items-center justify-center gap-0.5 rounded-xl border-[1.5px] px-1 py-1.5 text-[10px] font-bold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#168067] min-[380px]:gap-1 min-[380px]:px-1.5 min-[380px]:text-[11px] ${
                       selected
                         ? 'border-[#168067] bg-[#168067]/14 text-[#0F5C4A] shadow-[1.5px_1.5px_0_rgba(22,128,103,0.22)]'
                         : 'border-[#142334]/22 bg-[#F4F7F2] text-[#142334]/85 hover:border-[#142334]/60'
